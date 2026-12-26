@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>upi-qr-kit — UPI QR Code Generator Demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6fb; color: #1a1a2e; }
+  main { max-width: 480px; margin: 40px auto; background: #fff; padding: 28px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  p.sub { margin: 0 0 20px; color: #555; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  input { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 15px; }
+  button { width: 100%; margin-top: 20px; padding: 12px; border: 0; border-radius: 8px; background: #5f259f; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+  #qr { text-align: center; margin-top: 24px; }
+  #uri { word-break: break-all; font-size: 13px; color: #444; background: #f0f0f7; padding: 10px; border-radius: 8px; }
+  #error { color: #c62828; font-weight: 600; min-height: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>upi-qr-kit</h1>
+  <p class="sub">Generate a UPI payment QR code. Works fully offline — no data leaves your browser.</p>
+  <label for="pa">UPI ID</label>
+  <input id="pa" placeholder="yourname@okhdfcbank" value="chaiwala@okhdfcbank">
+  <label for="pn">Payee name</label>
+  <input id="pn" placeholder="Chai Wala" value="Chai Wala">
+  <label for="am">Amount (₹, optional)</label>
+  <input id="am" type="number" min="0" step="0.01" placeholder="40" value="40">
+  <label for="tn">Note (optional)</label>
+  <input id="tn" placeholder="2 chai" value="2 chai">
+  <button id="gen">Generate QR</button>
+  <p id="error"></p>
+  <div id="qr"><canvas id="canvas" width="256" height="256"></canvas></div>
+  <p id="uri"></p>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="src/upi-qr-kit.js"></script>
+<script>
+  function generate() {
+    var error = document.getElementById('error');
+    try {
+      var options = {
+        payeeAddress: document.getElementById('pa').value,
+        payeeName: document.getElementById('pn').value,
+        note: document.getElementById('tn').value
+      };
+      var amount = document.getElementById('am').value;
+      if (amount) options.amount = amount;
+      var result = UpiQrKit.generateUpiQr(options);
+      UpiQrKit.drawQrToCanvas(document.getElementById('canvas'), result.uri, { size: 256 });
+      document.getElementById('uri').textContent = result.uri;
+      error.textContent = '';
+    } catch (e) { error.textContent = e.message; }
+  }
+  document.getElementById('gen').addEventListener('click', generate);
+  generate();
+</script>
+</body>
+</html>

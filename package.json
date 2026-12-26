@@ -1,0 +1,27 @@
+{
+  "name": "upi-qr-kit",
+  "version": "1.0.0",
+  "description": "Generate UPI payment strings and QR codes in the browser and Node.js. No external API calls.",
+  "main": "src/upi-qr-kit.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "upi",
+    "qr-code",
+    "payment",
+    "india",
+    "gpay",
+    "phonepe",
+    "paytm"
+  ],
+  "author": "gyan565",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gyan565/upi-qr-kit.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
