@@ -22,8 +22,9 @@ works fully offline. Scan the QR with Google Pay, PhonePe, Paytm or any UPI app.
 - Same code runs in the browser and in Node.js (>= 18)
 - Zero runtime dependencies; the QR engine is vendored (`vendor/qrcode.js`, MIT)
 
- **Live Demo Link **
+ Live Demo Link 
   https://gyan565.github.io/upi-qr-kit/
+  This link will only work until January 26, 2027.
 
 ## Install
 
