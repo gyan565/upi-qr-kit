@@ -24,7 +24,7 @@ works fully offline. Scan the QR with Google Pay, PhonePe, Paytm or any UPI app.
 
  Live Demo Link 
   https://gyan565.github.io/upi-qr-kit/
-  This link will only work until January 26, 2027.
+ 
 
 ## Install
 
